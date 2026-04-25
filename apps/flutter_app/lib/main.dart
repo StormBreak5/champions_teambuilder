@@ -1,39 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ui_components/ui_components.dart';
+
+import 'core/router/app_router.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    // ProviderScope é o widget raiz do Riverpod.
-    // Todos os providers da aplicação vivem dentro dele.
     const ProviderScope(
       child: ChampionsApp(),
     ),
   );
 }
 
-class ChampionsApp extends StatelessWidget {
+class ChampionsApp extends ConsumerWidget {
   const ChampionsApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(appRouterProvider);
+
+    return MaterialApp.router(
       title: 'Champions Team Builder',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1A1F3C),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            'Champions Team Builder',
-            style: TextStyle(fontSize: 24),
-          ),
-        ),
-      ),
+      
+      // Configuração dual-theme do pacote ui_components
+      theme: ChampionsTheme.light(),
+      darkTheme: ChampionsTheme.dark(),
+      themeMode: ThemeMode.system, // Segue o OS
+      
+      routerConfig: router,
     );
   }
 }

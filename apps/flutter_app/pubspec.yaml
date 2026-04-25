@@ -1,7 +1,7 @@
-name: champions_teambuilder
-description: "Champions Team Builder VGC — aplicativo principal."
+name: flutter_app
+description: "A new Flutter project."
 publish_to: 'none'
-version: 1.0.0+1
+version: 0.1.0
 
 environment:
   sdk: ^3.7.0
@@ -9,20 +9,18 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  
+  # Navegação e Estado
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
 
-  # Pacotes locais do monorepo
+  # Pacotes Internos do Monorepo
   core_domain:
     path: ../../packages/core_domain
   data_layer:
     path: ../../packages/data_layer
   ui_components:
     path: ../../packages/ui_components
-
-  # Gerência de estado / DI
-  flutter_riverpod: ^2.6.1
-
-  # Assets
-  cupertino_icons: ^1.0.8
 
 dev_dependencies:
   flutter_test:

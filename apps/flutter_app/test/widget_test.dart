@@ -1,17 +1,13 @@
+import 'package:flutter_app/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:champions_teambuilder/main.dart';
-
 void main() {
-  testWidgets('App smoke test — renderiza sem erros', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: ChampionsApp(),
-      ),
-    );
+  testWidgets('ChampionsApp smoke test', (WidgetTester tester) async {
+    // Build our app and trigger a frame.
+    await tester.pumpWidget(const ProviderScope(child: ChampionsApp()));
 
-    // Verifica que o app renderiza sem exceções
-    expect(find.text('Champions Team Builder'), findsOneWidget);
+    // Verify that the title or base widgets are rendered
+    expect(find.text('My Teams'), findsOneWidget);
   });
 }

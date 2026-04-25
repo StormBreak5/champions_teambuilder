@@ -76,7 +76,7 @@ class ChampionsButton extends StatelessWidget {
 
     return Material(
       color: backgroundColor,
-      borderRadius: ChampionsRadii.sm,
+      borderRadius: style == ChampionsButtonStyle.outlined ? null : ChampionsRadii.sm,
       shape: style == ChampionsButtonStyle.outlined
           ? RoundedRectangleBorder(
               borderRadius: ChampionsRadii.sm,
