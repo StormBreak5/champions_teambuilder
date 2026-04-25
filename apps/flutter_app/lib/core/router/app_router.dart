@@ -1,9 +1,8 @@
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/team_builder/presentation/pages/team_builder_page.dart';
-import '../../features/team_builder/presentation/pages/team_list_page.dart';
+import '../../features/team_builder/presentation/pages/pokemon_architect_page.dart';
+import '../../features/team_builder/presentation/pages/team_roster_page.dart';
 
 /// Provider do roteador principal do app.
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -13,12 +12,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/',
         name: 'home',
-        builder: (context, state) => const TeamListPage(),
+        builder: (context, state) => const TeamRosterPage(),
       ),
       GoRoute(
-        path: '/builder',
-        name: 'builder',
-        builder: (context, state) => const TeamBuilderPage(),
+        path: '/architect',
+        name: 'architect',
+        builder: (context, state) => const PokemonArchitectPage(),
       ),
     ],
   );

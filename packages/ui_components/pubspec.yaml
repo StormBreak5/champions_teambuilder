@@ -18,6 +18,7 @@ dependencies:
   flutter_riverpod: ^2.6.1
   google_fonts: ^8.0.2
   lucide_icons_flutter: ^3.1.13
+  dotted_border: ^3.1.0
 
 dev_dependencies:
   flutter_test:
