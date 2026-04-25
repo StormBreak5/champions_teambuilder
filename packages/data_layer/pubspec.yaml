@@ -1,5 +1,5 @@
 name: data_layer
-description: "Camada de dados — Isar (local-first), PokéAPI e providers Riverpod para o Champions Team Builder."
+description: "Camada de dados — Drift (local-first), PokéAPI e providers Riverpod para o Champions Team Builder."
 publish_to: 'none'
 version: 0.1.0
 
@@ -16,14 +16,17 @@ dependencies:
 
   # Gerência de estado / DI
   flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.3.5
 
   # Banco de dados local (Local-First)
-  # NOTA: isar_generator ^3.1.0+1 é incompatível com build_runner >=2.4.14
-  # (conflito de versão do `analyzer`). O gerador será adicionado com
-  # `dependency_overrides` ao implementarmos os schemas Isar.
-  isar: ^3.1.0+1
-  isar_flutter_libs: ^3.1.0+1  # Binários nativos Isar para Flutter
-  path_provider: ^2.1.5         # Caminho do diretório do banco no dispositivo
+  drift: ^2.22.1
+  sqlite3_flutter_libs: ^0.5.28
+  path_provider: ^2.1.5
+  path: ^1.9.1
+
+  # Serialização (DTOs PokéAPI)
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
 
   # Rede — PokéAPI
   http: ^1.2.2
@@ -31,10 +34,12 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  build_runner: ^2.4.14
+  drift_dev: ^2.22.1
+  riverpod_generator: ^2.4.3
+  freezed: ^2.5.7
+  json_serializable: ^6.9.0
   flutter_lints: ^6.0.0
-  # TODO: descomentar ao implementar schemas Isar (requer dependency_overrides)
-  # build_runner: ^2.4.13
-  # isar_generator: ^3.1.0+1
 
 flutter:
   uses-material-design: false

@@ -18,3 +18,5 @@ dev_dependencies:
   freezed: ^2.5.7
   # Linting Dart puro (sem flutter_lints)
   lints: ^5.0.0
+  # Testes unitários
+  test: ^1.25.0

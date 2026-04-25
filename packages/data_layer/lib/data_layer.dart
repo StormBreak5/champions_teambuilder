@@ -1,4 +1,6 @@
-/// Pacote data_layer — integração com Isar, PokéAPI e providers Riverpod.
+/// data_layer — expõe apenas os providers públicos e as interfaces.
 ///
-/// Exponha aqui apenas os repositórios e providers públicos.
-library data_layer;
+/// Outros pacotes (flutter_app, ui_components) importam somente este barrel.
+library;
+
+export 'src/providers/repository_providers.dart';
