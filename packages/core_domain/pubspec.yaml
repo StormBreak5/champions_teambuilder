@@ -1,0 +1,20 @@
+name: core_domain
+description: "Camada de domínio — regras de negócio puras em Dart. Entidades, use cases e cálculos de SP/IV para o Champions Team Builder."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  # Igualdade estrutural para entidades de domínio
+  equatable: ^2.0.7
+  # Value objects imutáveis e sealed classes
+  freezed_annotation: ^2.4.4
+
+dev_dependencies:
+  # Geração de código para freezed
+  build_runner: ^2.4.14
+  freezed: ^2.5.7
+  # Linting Dart puro (sem flutter_lints)
+  lints: ^5.0.0
